@@ -1,51 +1,73 @@
-// Fade-in on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
-}, {threshold: 0.08});
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+// Scroll-aware nav (transparent over hero, solid when scrolled)
+const nav = document.querySelector('nav');
+function updateNav() {
+  if (window.scrollY > 60) {
+    nav.classList.remove('nav-transparent');
+    nav.classList.add('nav-solid');
+  } else {
+    nav.classList.add('nav-transparent');
+    nav.classList.remove('nav-solid');
+  }
+}
+if (document.querySelector('.hero')) {
+  nav.classList.add('nav-transparent');
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+} else {
+  nav.classList.add('nav-solid');
+}
 
 // Mobile menu
 function toggleMenu() {
-  const nav = document.getElementById('navLinks');
-  const open = nav.dataset.open === '1';
-  if(open) {
-    nav.removeAttribute('style');
-    nav.dataset.open = '0';
-  } else {
-    Object.assign(nav.style, {
-      display:'flex', flexDirection:'column', position:'absolute',
-      top:'72px', left:'0', right:'0', background:'white',
-      padding:'1.25rem 2rem', gap:'0.5rem',
-      borderBottom:'1px solid #e2e8f0',
-      boxShadow:'0 8px 32px rgba(30,58,138,0.1)'
-    });
-    nav.dataset.open = '1';
-  }
+  document.getElementById('navLinks').classList.toggle('open');
 }
-
-// Close menu on link click
 document.querySelectorAll('#navLinks a').forEach(a => {
   a.addEventListener('click', () => {
-    const nav = document.getElementById('navLinks');
-    if(window.innerWidth <= 768) { nav.removeAttribute('style'); nav.dataset.open = '0'; }
+    if (window.innerWidth <= 768) document.getElementById('navLinks').classList.remove('open');
   });
 });
 
+// Fade-in / fade-left / fade-right on scroll
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in, .fade-left, .fade-right').forEach(el => fadeObserver.observe(el));
+
+// Animated counters
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
 // Contact form
-const submitBtn = document.getElementById('submitBtn');
-if(submitBtn) {
-  submitBtn.addEventListener('click', function() {
-    const name = document.getElementById('f-name')?.value.trim();
-    const email = document.getElementById('f-email')?.value.trim();
-    const msg = document.getElementById('f-msg')?.value.trim();
-    if(name && email && msg) {
-      this.textContent = '✓ Hvala! Javit ćemo se uskoro.';
-      this.style.background = '#059669';
-      setTimeout(() => { this.textContent = 'Pošaljite poruku'; this.style.background = ''; }, 4000);
-    } else {
-      this.textContent = '⚠ Ispunite sva polja';
-      this.style.background = '#dc2626';
-      setTimeout(() => { this.textContent = 'Pošaljite poruku'; this.style.background = ''; }, 2500);
+const form = document.getElementById('contactForm');
+if (form) {
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name')?.value.trim();
+    const email = document.getElementById('email')?.value.trim();
+    const msg = document.getElementById('message')?.value.trim();
+    const msgEl = document.getElementById('formMsg');
+    if (!name || !email || !msg) {
+      msgEl.style.cssText = 'display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:0.875rem 1rem;font-size:0.875rem;margin-top:1rem';
+      msgEl.textContent = 'Molimo ispunite sva obavezna polja.';
+      return;
     }
+    msgEl.style.cssText = 'display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:8px;padding:0.875rem 1rem;font-size:0.875rem;margin-top:1rem';
+    msgEl.textContent = 'Hvala! Vaša poruka je primljena. Javit ćemo se u roku 24h.';
+    form.reset();
   });
 }
