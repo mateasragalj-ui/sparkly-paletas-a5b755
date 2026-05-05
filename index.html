@@ -4,764 +4,343 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Honest Marketing — Digitalni Marketing Zagreb</title>
-<meta name="description" content="Boutique agencija za digitalni marketing iz Zagreba. SEO, Google oglasi, Social Media Marketing. Iskustvo iz Irske, fokus na rezultate.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --dark:#0a0f1e;
-  --dark2:#111827;
-  --navy:#1e2a4a;
-  --blue:#2563eb;
-  --blue-light:#3b82f6;
-  --cyan:#06b6d4;
-  --orange:#f97316;
-  --orange-light:#fb923c;
-  --white:#ffffff;
-  --light:#f1f5f9;
-  --light2:#e2e8f0;
-  --text:#1e293b;
-  --muted:#64748b;
-  --border:#e2e8f0;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);line-height:1.6;overflow-x:hidden}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,15,30,0.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);padding:0 2rem}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-size:1.2rem;font-weight:900;color:white;text-decoration:none;letter-spacing:-0.02em}
-.logo span{color:var(--orange)}
-.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
-.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s}
-.nav-links a:hover{color:white}
-.nav-cta{background:var(--orange)!important;color:white!important;padding:0.45rem 1.1rem;border-radius:6px;font-weight:700!important}
-.nav-cta:hover{background:var(--orange-light)!important}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
-.hamburger span{width:24px;height:2px;background:white;border-radius:2px;transition:0.3s}
-
-/* HERO */
-.hero{min-height:100vh;background:var(--dark);display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 2rem 60px}
-.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(37,99,235,0.15) 0%,transparent 70%);border-radius:50%}
-.hero::after{content:'';position:absolute;bottom:-20%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(249,115,22,0.1) 0%,transparent 70%);border-radius:50%}
-.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);color:var(--orange-light);padding:0.35rem 1rem;border-radius:100px;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem}
-.hero h1{font-size:clamp(2.4rem,4.5vw,3.75rem);font-weight:900;color:white;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.5rem}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero p{font-size:1.05rem;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:2.5rem;max-width:500px}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--orange);color:white;padding:0.875rem 2rem;border-radius:8px;font-weight:700;font-size:0.975rem;text-decoration:none;transition:all 0.2s}
-.btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,0.4)}
-.btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);color:white;padding:0.875rem 2rem;border-radius:8px;font-weight:600;font-size:0.975rem;text-decoration:none;transition:all 0.2s}
-.btn-secondary:hover{background:rgba(255,255,255,0.11);transform:translateY(-2px)}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.09)}
-.hero-stat .num{font-size:2.25rem;font-weight:900;color:white;line-height:1;letter-spacing:-0.04em}
-.hero-stat .num span{color:var(--orange)}
-.hero-stat .label{font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:0.3rem;font-weight:500}
-.hero-right{display:flex;flex-direction:column;gap:1rem}
-.hero-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.4rem 1.6rem;backdrop-filter:blur(10px);transition:all 0.3s;cursor:default}
-.hero-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(249,115,22,0.3);transform:translateX(8px)}
-.hero-card-icon{font-size:1.5rem;margin-bottom:0.6rem;display:block}
-.hero-card h3{color:white;font-size:0.975rem;font-weight:700;margin-bottom:0.3rem}
-.hero-card p{color:rgba(255,255,255,0.45);font-size:0.825rem;margin:0}
-
-/* SECTIONS */
-section{padding:6rem 2rem}
-.section-inner{max-width:1200px;margin:0 auto}
-.section-tag{display:inline-block;background:rgba(249,115,22,0.1);color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.875rem;border-radius:100px;margin-bottom:0.875rem}
-.section-title{font-size:clamp(1.9rem,3.5vw,2.75rem);font-weight:900;color:var(--text);letter-spacing:-0.03em;line-height:1.15;margin-bottom:0.875rem}
-.section-title em{font-style:normal;color:var(--blue)}
-.section-sub{font-size:1.05rem;color:var(--muted);line-height:1.7;max-width:580px}
-.section-header{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:3.5rem}
-.section-header.center{align-items:center;text-align:center}
-.section-header.center .section-sub{margin:0 auto}
-
-/* SERVICES */
-.services{background:var(--light)}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.service-card{background:white;border-radius:16px;padding:2rem;border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transition:opacity 0.3s}
-.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.1);border-color:transparent}
-.service-card:hover::before{opacity:1}
-.service-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
-.si-blue{background:rgba(37,99,235,0.1)}
-.si-orange{background:rgba(249,115,22,0.1)}
-.si-cyan{background:rgba(6,182,212,0.1)}
-.si-green{background:rgba(16,185,129,0.1)}
-.si-purple{background:rgba(139,92,246,0.1)}
-.si-pink{background:rgba(236,72,153,0.1)}
-.service-card h3{font-size:1.1rem;font-weight:800;color:var(--text);margin-bottom:0.7rem;letter-spacing:-0.02em}
-.service-card p{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.25rem}
-.service-link{display:inline-flex;align-items:center;gap:0.375rem;color:var(--blue);font-weight:600;font-size:0.85rem;text-decoration:none;transition:gap 0.2s}
-.service-link:hover{gap:0.625rem}
-
-/* APPROACH */
-.approach{background:var(--dark);position:relative;overflow:hidden}
-.approach::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(37,99,235,0.07) 0%,transparent 70%)}
-.approach .section-title{color:white}
-.approach .section-sub{color:rgba(255,255,255,0.5)}
-.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;position:relative}
-.approach-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2.5rem 2rem;transition:all 0.3s}
-.approach-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(249,115,22,0.3);transform:translateY(-4px)}
-.approach-num{font-size:3rem;font-weight:900;color:rgba(249,115,22,0.15);line-height:1;letter-spacing:-0.05em;margin-bottom:1rem}
-.approach-card h3{font-size:1.05rem;font-weight:700;color:white;margin-bottom:0.7rem;letter-spacing:-0.02em}
-.approach-card p{color:rgba(255,255,255,0.45);font-size:0.875rem;line-height:1.7}
-
-/* QUOTE */
-.quote-section{background:linear-gradient(135deg,var(--blue) 0%,#1d4ed8 100%);padding:4.5rem 2rem}
-.quote-inner{max-width:860px;margin:0 auto;text-align:center}
-.quote-text{font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:600;color:white;line-height:1.55;margin-bottom:1rem;font-style:italic}
-.quote-source{color:rgba(255,255,255,0.6);font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
-
-/* INDUSTRIES */
-.industries{background:white}
-.industries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.industry-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.3s}
-.industry-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,0.12);border-color:transparent}
-.industry-header{padding:2rem;position:relative}
-.ih-blue{background:linear-gradient(135deg,#1e3a8a,#1e40af)}
-.ih-teal{background:linear-gradient(135deg,#0f4c4c,#0e7490)}
-.ih-purple{background:linear-gradient(135deg,#3b1f6b,#6d28d9)}
-.industry-emoji{font-size:2.5rem;margin-bottom:0.75rem;display:block}
-.industry-header h3{font-size:1.15rem;font-weight:800;color:white;letter-spacing:-0.02em}
-.industry-body{padding:1.5rem 2rem;background:white}
-.industry-body p{color:var(--muted);font-size:0.875rem;line-height:1.7;margin-bottom:1rem}
-.industry-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
-.tag{background:var(--light);color:var(--text);font-size:0.72rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:100px}
-
-/* TEAM */
-.team{background:var(--light)}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.team-card{background:white;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.3s}
-.team-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.1)}
-.team-avatar{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;letter-spacing:-0.04em;color:rgba(255,255,255,0.25)}
-.ta-filip{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
-.ta-matea{background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.ta-milun{background:linear-gradient(135deg,#065f46,#059669)}
-.team-info{padding:1.5rem}
-.team-info h3{font-size:1.05rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;margin-bottom:0.2rem}
-.team-role{color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem}
-.team-info p{color:var(--muted);font-size:0.85rem;line-height:1.65}
-
-/* REVIEWS */
-.reviews{background:white}
-.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.review-card{background:var(--light);border-radius:16px;padding:1.75rem;border:1px solid var(--border);transition:all 0.3s}
-.review-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,0.08)}
-.stars{color:#f59e0b;font-size:0.95rem;letter-spacing:2px;margin-bottom:0.875rem}
-.review-text{color:var(--text);font-size:0.875rem;line-height:1.7;margin-bottom:1.5rem;font-style:italic}
-.reviewer{display:flex;align-items:center;gap:0.875rem}
-.reviewer-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0}
-.reviewer-name{font-weight:700;font-size:0.85rem;color:var(--text)}
-.reviewer-company{font-size:0.75rem;color:var(--muted)}
-
-/* CLIENTS */
-.clients{background:var(--dark);padding:3rem 2rem}
-.clients-inner{max-width:1200px;margin:0 auto}
-.clients-label{text-align:center;color:rgba(255,255,255,0.3);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2rem}
-.clients-logos{display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap}
-.client-name{color:rgba(255,255,255,0.35);font-size:0.925rem;font-weight:700;letter-spacing:0.04em;transition:color 0.2s;cursor:default}
-.client-name:hover{color:rgba(255,255,255,0.75)}
-
-/* PACKAGES */
-.packages{background:var(--light)}
-.packages-highlight{background:white;border-radius:20px;padding:3rem;border:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.packages-left h3{font-size:1.7rem;font-weight:900;color:var(--text);letter-spacing:-0.03em;line-height:1.2;margin-bottom:0.875rem}
-.packages-left h3 em{font-style:normal;color:var(--orange)}
-.packages-left p{color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1.75rem}
-.price-tag{display:inline-flex;align-items:baseline;gap:0.3rem;margin-bottom:2rem}
-.price-from{color:var(--muted);font-size:0.875rem;font-weight:500}
-.price-amount{font-size:3rem;font-weight:900;color:var(--text);letter-spacing:-0.05em;line-height:1}
-.price-unit{color:var(--muted);font-size:0.875rem}
-.packages-right{display:flex;flex-direction:column;gap:1rem}
-.step{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 1.5rem;background:var(--light);border-radius:12px;border:1px solid var(--border);transition:all 0.3s}
-.step:hover{border-color:var(--blue);background:rgba(37,99,235,0.04)}
-.step-num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;font-size:0.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.step-text h4{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:0.2rem}
-.step-text p{font-size:0.8rem;color:var(--muted)}
-
-/* CONTACT */
-.contact{background:var(--dark);position:relative;overflow:hidden}
-.contact::before{content:'';position:absolute;top:-30%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(249,115,22,0.09) 0%,transparent 70%)}
-.contact-inner{max-width:780px;margin:0 auto;text-align:center;position:relative;z-index:1}
-.contact .section-title{color:white}
-.contact .section-sub{color:rgba(255,255,255,0.5);margin:0 auto 2.5rem;max-width:540px}
-.contact-form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:2.5rem;text-align:left}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.form-group{display:flex;flex-direction:column;gap:0.45rem}
-.form-group.full{grid-column:1/-1}
-label{font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.06em;text-transform:uppercase}
-input,textarea,select{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.8rem 1rem;color:white;font-size:0.875rem;font-family:inherit;transition:border-color 0.2s;outline:none;-webkit-appearance:none}
-input:focus,textarea:focus,select:focus{border-color:var(--orange)}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.22)}
-textarea{resize:vertical;min-height:110px}
-select option{background:var(--dark2);color:white}
-.form-submit{width:100%;background:var(--orange);color:white;border:none;padding:1rem;border-radius:8px;font-size:0.975rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit;margin-top:0.5rem}
-.form-submit:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,115,22,0.4)}
-
-/* FOOTER */
-footer{background:#050810;padding:3.5rem 2rem 2rem;border-top:1px solid rgba(255,255,255,0.05)}
-.footer-inner{max-width:1200px;margin:0 auto}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:2rem}
-.footer-logo{font-size:1.2rem;font-weight:900;color:white;text-decoration:none;letter-spacing:-0.02em;display:block;margin-bottom:0.875rem}
-.footer-logo span{color:var(--orange)}
-.footer-desc{color:rgba(255,255,255,0.3);font-size:0.825rem;line-height:1.7}
-.footer-col h4{color:rgba(255,255,255,0.5);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
-.footer-col ul a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.85rem;transition:color 0.2s}
-.footer-col ul a:hover{color:rgba(255,255,255,0.75)}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center}
-.footer-copy{color:rgba(255,255,255,0.2);font-size:0.78rem}
-.footer-copy a{color:rgba(255,255,255,0.3);text-decoration:none}
-
-/* ANIMATIONS */
-.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-.fd1{transition-delay:0.1s}
-.fd2{transition-delay:0.2s}
-.fd3{transition-delay:0.3s}
-
-/* RESPONSIVE */
-@media(max-width:1024px){
-  .services-grid,.approach-grid,.industries-grid,.team-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}
-  .hero-inner{grid-template-columns:1fr}
-  .hero-right{display:none}
-  .packages-highlight{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr 1fr}
-}
-@media(max-width:768px){
-  section{padding:4rem 1.25rem}
-  .nav-links{display:none}
-  .hamburger{display:flex}
-  .services-grid,.approach-grid,.industries-grid,.team-grid,.reviews-grid{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr;gap:2rem}
-  .footer-bottom{flex-direction:column;gap:0.75rem;text-align:center}
-}
-</style>
+<meta name="description" content="Boutique agencija za digitalni marketing iz Zagreba. SEO, Google oglasi, Social Media. Iskustvo iz Irske, fokus na rezultate.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#" class="logo">Honest<span>Marketing</span></a>
+    <a href="index.html" class="logo">Honest<span>Marketing</span></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#usluge">Usluge</a></li>
-      <li><a href="#industrije">Industrije</a></li>
-      <li><a href="#tim">Tim</a></li>
-      <li><a href="#recenzije">Recenzije</a></li>
-      <li><a href="#paketi">Paketi</a></li>
-      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+      <li><a href="index.html" class="active">Početna</a></li>
+      <li class="nav-item"><a href="usluge.html">Usluge ▾</a>
+        <div class="dropdown">
+          <a href="usluge.html">Digitalni Marketing</a>
+          <a href="seo.html">SEO</a>
+          <a href="google-oglasi.html">Google Oglasi</a>
+          <a href="paketi.html">Paketi & Cijene</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="turizam.html">Turizam ▾</a>
+        <div class="dropdown">
+          <a href="turizam.html">Marketing u Turizmu</a>
+          <a href="hotelijerstvo.html">Hotelijerstvo</a>
+          <a href="ppc-hoteli.html">PPC za Hotele</a>
+          <a href="hotel-konzulting.html">Hotel Konzulting</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="klinike.html">Zdravstvo ▾</a>
+        <div class="dropdown">
+          <a href="klinike.html">Klinike & Poliklinike</a>
+          <a href="stomatolozi.html">Stomatolozi</a>
+        </div>
+      </li>
+      <li><a href="o-nama.html">O Nama</a></li>
+      <li><a href="recenzije.html">Recenzije</a></li>
+      <li><a href="kontakt.html" class="nav-cta">Kontakt</a></li>
     </ul>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Meni">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Meni"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="hero">
+<section class="hero">
   <div class="hero-inner">
-    <div>
-      <div class="hero-badge">🇭🇷 Boutique agencija · Zagreb</div>
-      <h1>Digitalni marketing koji donosi <em>prave rezultate</em></h1>
-      <p>Boutique agencija nastala temeljem bogatog iskustva stečenog u digitalnom marketingu u Irskoj. Povećavamo promet na vašoj web stranici i ostvarujemo prihode putem SEO-a, Google oglasa i Social Medija.</p>
-      <div class="hero-btns">
-        <a href="#kontakt" class="btn-primary">Besplatne konzultacije →</a>
-        <a href="#usluge" class="btn-secondary">Naše usluge</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="num">30<span>+</span></div>
-          <div class="label">Klijenata</div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">🇭🇷 Boutique agencija · Zagreb</div>
+        <h1>Digitalni marketing koji donosi <em>prave rezultate</em></h1>
+        <p class="hero-sub">Nastali smo temeljem bogatog iskustva stečenog u digitalnom marketingu u Irskoj. Povećavamo promet na vašoj web stranici i ostvarujemo prihode.</p>
+        <div class="hero-btns">
+          <a href="kontakt.html" class="btn-gold">Besplatne konzultacije →</a>
+          <a href="usluge.html" class="btn-white">Naše usluge</a>
         </div>
-        <div class="hero-stat">
-          <div class="num">5<span>+</span></div>
-          <div class="label">God. iskustva</div>
-        </div>
-        <div class="hero-stat">
-          <div class="num">3</div>
-          <div class="label">Kanala</div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="snum">30<em>+</em></div><div class="slabel">Klijenata</div></div>
+          <div class="hero-stat"><div class="snum">5<em>+</em></div><div class="slabel">Godina iskustva</div></div>
+          <div class="hero-stat"><div class="snum">3</div><div class="slabel">Kanala marketinga</div></div>
         </div>
       </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-card">
-        <span class="hero-card-icon">📈</span>
-        <h3>SEO Optimizacija</h3>
-        <p>Rangiramo vas više na Google pretraživanjima za relevantne ključne riječi u vašoj industriji</p>
-      </div>
-      <div class="hero-card">
-        <span class="hero-card-icon">🎯</span>
-        <h3>Google Oglasi (PPC)</h3>
-        <p>Ciljani oglasi koji dovode prave kupce na vaš site odmah — bez čekanja</p>
-      </div>
-      <div class="hero-card">
-        <span class="hero-card-icon">📱</span>
-        <h3>Social Media Marketing</h3>
-        <p>Povećanje brand awarenessl i konverzija putem društvenih mreža i sadržaja</p>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <span class="hero-card-ico">🔍</span>
+          <h3>SEO Optimizacija</h3>
+          <p>Rangiramo vas više na Google pretraživanjima za relevantne ključne riječi</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-ico">🎯</span>
+          <h3>Google Oglasi</h3>
+          <p>Ciljani PPC oglasi koji dovode prave kupce na vaš site odmah</p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-ico">📱</span>
+          <h3>Social Media Marketing</h3>
+          <p>Povećanje brand awarenesssa i konverzija putem društvenih mreža</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="services" id="usluge">
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-box fade-in"><div class="stat-num">30<em>+</em></div><div class="stat-label">Zadovoljnih klijenata</div></div>
+    <div class="stat-box fade-in fd1"><div class="stat-num">5<em>+</em></div><div class="stat-label">Godina iskustva u Irskoj</div></div>
+    <div class="stat-box fade-in fd2"><div class="stat-num">3</div><div class="stat-label">Kanala digitalnog marketinga</div></div>
+    <div class="stat-box fade-in fd3"><div class="stat-num">100<em>%</em></div><div class="stat-label">Transparentnost prema klijentima</div></div>
+  </div>
+</div>
+
+<!-- USLUGE -->
+<section class="section">
   <div class="section-inner">
     <div class="section-header">
       <span class="section-tag">Naše usluge</span>
-      <h2 class="section-title">Sve što vam treba za<br><em>digitalni rast</em></h2>
-      <p class="section-sub">Svaki website i business je jedinstven. Zato nemamo jedinstven paket usluga — kreiramo prilagođenu strategiju za vas.</p>
+      <h2 class="section-title">Sve što vam treba za <em>digitalni rast</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Svaki website i business je jedinstven. Zato nemamo jedinstven paket usluga — kreiramo prilagođenu digitalnu strategiju za vas.</p>
     </div>
-    <div class="services-grid">
-      <div class="service-card fade-in">
-        <div class="service-icon si-blue">🔍</div>
+    <div class="grid-3">
+      <div class="card card-top-line fade-in">
+        <div class="card-icon">🔍</div>
         <h3>SEO</h3>
-        <p>Moderni, holistički pristup SEO-u. Optimiziramo web stranicu i sadržaj kako biste rangirali što bolje na Google pretraživanjima za ključne fraze vaše industrije. Radili smo SEO za više od 30 klijenata.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
+        <p>Moderni, holistički pristup SEO-u. Optimiziramo web stranicu i sadržaj kako biste rangirali što bolje na Google pretraživanjima. Radili smo SEO za više od 30 klijenata.</p>
+        <a href="seo.html" class="card-link">Saznaj više →</a>
       </div>
-      <div class="service-card fade-in fd1">
-        <div class="service-icon si-orange">💰</div>
+      <div class="card card-top-line fade-in fd1">
+        <div class="card-icon card-icon-gold">💰</div>
         <h3>Google Oglasi (PPC)</h3>
-        <p>Ciljani Google Ads oglasi koji se pojavljuju kada korisnici traže vaš proizvod ili uslugu. Maksimalna segmentacija za najmanji trošak po konverziji. Oglasi se pojavljuju odmah — za razliku od SEO-a.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
+        <p>Ciljani Google Ads oglasi koji se pojavljuju kada korisnici traže vaš proizvod ili uslugu. Maksimalna segmentacija za najmanji trošak po konverziji.</p>
+        <a href="google-oglasi.html" class="card-link">Saznaj više →</a>
       </div>
-      <div class="service-card fade-in fd2">
-        <div class="service-icon si-cyan">📱</div>
+      <div class="card card-top-line fade-in fd2">
+        <div class="card-icon card-icon-sky">📱</div>
         <h3>Social Media Marketing</h3>
-        <p>Kreacija sadržaja, vođenje profila, influencer marketing i oglasi na društvenim mrežama. Povećanje brand awarenessl i direktnih konverzija za vašu firmu.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon si-green">📊</div>
-        <h3>Reporting & Analytics</h3>
-        <p>Pratimo sve relevantne metrike i redovito vas izvještavamo. Google Analytics, praćenje konverzija i transparentni izvještaji koji pokazuju stvarne rezultate vašeg digitalnog marketinga.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
-      </div>
-      <div class="service-card fade-in fd1">
-        <div class="service-icon si-purple">✨</div>
-        <h3>User Experience</h3>
-        <p>Optimiziramo iskustvo posjetitelja na vašoj web stranici. Povećanje prometa ne znači puno ako posjetitelji ne konvertiraju — mi se brinemo za oboje. Pravo iskustvo u pravo vrijeme.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
-      </div>
-      <div class="service-card fade-in fd2">
-        <div class="service-icon si-pink">📧</div>
-        <h3>Email Marketing</h3>
-        <p>Jedan od najefikasnijih kanala digitalnog marketinga. Segmentirane email kampanje za bivše klijente i pretplatnike koji donose direktne konverzije i produžuju sezonu.</p>
-        <a href="#kontakt" class="service-link">Saznaj više →</a>
+        <p>Kreacija sadržaja, vođenje profila, influencer marketing i oglasi na društvenim mrežama za povećanje brand awarenesssa i direktnih konverzija.</p>
+        <a href="usluge.html" class="card-link">Saznaj više →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- APPROACH -->
-<section class="approach" id="pristup">
+<!-- PRISTUP -->
+<section class="section section-alt">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-tag">Naša filozofija</span>
-      <h2 class="section-title" style="color:white">Zašto smo <em style="color:var(--orange)">drugačiji</em></h2>
+    <div class="section-header center">
+      <span class="section-tag-blue section-tag">Naša filozofija</span>
+      <h2 class="section-title">Zašto smo <em>drugačiji</em></h2>
+      <div class="gold-line center"></div>
       <p class="section-sub">Iskrenost prema klijentima je naš glavni pristup. Ne obećavamo — nastojimo biti realni i obavljati posao na što višem nivou.</p>
     </div>
-    <div class="approach-grid">
-      <div class="approach-card fade-in">
-        <div class="approach-num">01</div>
-        <h3>Iskren pristup, direktna komunikacija</h3>
-        <p>Fokusiramo se na mjerljive rezultate i dugoročnu suradnju. Komunicirate direktno sa osobom koja radi vaš digital marketing — nema account managera, nema posrednika.</p>
+    <div class="grid-3">
+      <div class="card fade-in">
+        <div style="font-family:'Cinzel',serif;font-size:2.5rem;font-weight:700;color:rgba(30,58,138,0.12);margin-bottom:1rem;line-height:1">01</div>
+        <h3>Iskren pristup</h3>
+        <p>Direktna komunikacija sa klijentima bez praznih obećanja. Komunicirate direktno sa osobom koja radi vaš digital marketing — bez account managera.</p>
       </div>
-      <div class="approach-card fade-in fd1">
-        <div class="approach-num">02</div>
+      <div class="card fade-in fd1">
+        <div style="font-family:'Cinzel',serif;font-size:2.5rem;font-weight:700;color:rgba(30,58,138,0.12);margin-bottom:1rem;line-height:1">02</div>
         <h3>Nema outsourcinga</h3>
         <p>Sve radimo sami — nema outsourcinga na jeftinija tržišta. Znate točno tko radi na vašem projektu i koliko sati dobivate po ugovoru.</p>
       </div>
-      <div class="approach-card fade-in fd2">
-        <div class="approach-num">03</div>
-        <h3>Konstantno učenje i usavršavanje</h3>
-        <p>Digitalni marketing je posao koji to zahtijeva. Google algoritmi se mijenjaju, trendovi se mijenjaju — mi pratimo sve promjene kako biste vi imali prednost nad konkurencijom.</p>
+      <div class="card fade-in fd2">
+        <div style="font-family:'Cinzel',serif;font-size:2.5rem;font-weight:700;color:rgba(30,58,138,0.12);margin-bottom:1rem;line-height:1">03</div>
+        <h3>Konstantno učenje</h3>
+        <p>Digitalni marketing je posao koji to zahtijeva. Pratimo sve promjene Google algoritama i trendova kako biste vi imali prednost nad konkurencijom.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- QUOTE -->
-<div class="quote-section">
-  <div class="quote-inner">
-    <p class="quote-text">"Firme koje implementiraju marketing baziran na praćenju podataka i analitici će imati prednost i veću profitabilnost nad konkurencijom. One će, ustvari, biti šest puta profitabilnije."</p>
-    <span class="quote-source">— Forbes</span>
-  </div>
+<div class="quote-block">
+  <div class="quote-icon">"</div>
+  <blockquote>"Firme koje implementiraju marketing baziran na praćenju podataka i analitici će imati prednost i veću profitabilnost nad konkurencijom. One će biti šest puta profitabilnije."</blockquote>
+  <div class="quote-source">— Forbes</div>
 </div>
 
-<!-- INDUSTRIES -->
-<section class="industries" id="industrije">
+<!-- INDUSTRIJE -->
+<section class="section">
   <div class="section-inner">
     <div class="section-header center">
       <span class="section-tag">Industrije</span>
-      <h2 class="section-title">Specijalizirani za<br><em>vaš sektor</em></h2>
-      <p class="section-sub">Svaka industrija ima svoje specifičnosti. Naše duboko iskustvo u turizmu, medicini i e-commerceu donosi superiorne rezultate.</p>
+      <h2 class="section-title">Specijalizirani za <em>vaš sektor</em></h2>
+      <div class="gold-line center"></div>
+      <p class="section-sub">Svaka industrija ima svoje specifičnosti. Duboko iskustvo u turizmu, medicini i hotelijerstvu donosi superiorne rezultate.</p>
     </div>
-    <div class="industries-grid">
-      <div class="industry-card fade-in">
-        <div class="industry-header ih-blue">
-          <span class="industry-emoji">🏨</span>
-          <h3>Turizam & Hotelijerstvo</h3>
+    <div class="grid-3">
+      <div class="card fade-in" style="border-top:3px solid var(--navy)">
+        <div class="card-icon">🏨</div>
+        <h3>Turizam & Hotelijerstvo</h3>
+        <p>Filip je radio digitalni marketing za više od 30 hotela po Europi. Matea ima 10 godina iskustva u hotelijerstvu. Povećavamo direktne bookinge.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem">
+          <span class="pill">SEO za hotele</span>
+          <span class="pill">PPC</span>
+          <span class="pill">Revenue Management</span>
         </div>
-        <div class="industry-body">
-          <p>Filip je radio digitalni marketing za više od 30 hotela po Europi (od 5★ Leading Hotels Worldwide do 3★). Matea ima 10 godina iskustva u hotelijerstvu. Specijalizirani za povećanje direktnih bookinga i smanjenje ovisnosti o OTA's (Booking.com i sl.).</p>
-          <div class="industry-tags">
-            <span class="tag">SEO za hotele</span>
-            <span class="tag">PPC za hotele</span>
-            <span class="tag">Revenue Management</span>
-            <span class="tag">Book Direct strategija</span>
-          </div>
-        </div>
+        <a href="turizam.html" class="card-link">Saznaj više →</a>
       </div>
-      <div class="industry-card fade-in fd1">
-        <div class="industry-header ih-teal">
-          <span class="industry-emoji">🏥</span>
-          <h3>Klinike & Poliklinike</h3>
+      <div class="card fade-in fd1" style="border-top:3px solid var(--gold-mid)">
+        <div class="card-icon card-icon-gold">🏥</div>
+        <h3>Klinike & Poliklinike</h3>
+        <p>Medicinski marketing zahtijeva posebnu pažnju. Poznajemo Google-ove smjernice za zdravstvene sadržaje i optimiziramo vaš online nastup.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem">
+          <span class="pill-gold pill">Medical SEO</span>
+          <span class="pill-gold pill">Google Maps</span>
+          <span class="pill-gold pill">PPC</span>
         </div>
-        <div class="industry-body">
-          <p>Medicinski marketing zahtijeva posebnu pažnju — Google ima stroge smjernice za zdravstvene sadržaje. Znamo kako optimizirati kliniku uz punu transparentnost, Google Maps vidljivost i kvalitetne blog postove koji rangiraju.</p>
-          <div class="industry-tags">
-            <span class="tag">Medical SEO</span>
-            <span class="tag">Google Maps optimizacija</span>
-            <span class="tag">PPC za klinike</span>
-            <span class="tag">Email marketing</span>
-          </div>
-        </div>
+        <a href="klinike.html" class="card-link">Saznaj više →</a>
       </div>
-      <div class="industry-card fade-in fd2">
-        <div class="industry-header ih-purple">
-          <span class="industry-emoji">🦷</span>
-          <h3>Stomatolozi & Zubari</h3>
+      <div class="card fade-in fd2" style="border-top:3px solid #7c3aed">
+        <div class="card-icon" style="background:#f5f3ff">🦷</div>
+        <h3>Stomatolozi & Zubari</h3>
+        <p>Hrvatska postaje destinacija za stomatološki turizam. Pomažemo ordinacijama privući klijente iz inozemstva i domaćeg tržišta.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem">
+          <span class="pill">Međunarodni targeting</span>
+          <span class="pill">Google Ads</span>
         </div>
-        <div class="industry-body">
-          <p>Hrvatska postaje destinacija za stomatološki turizam. Pomažemo stomatološkim ordinacijama privući klijente iz inozemstva i domaćeg tržišta putem ciljanog digitalnog marketinga na međunarodnom tržištu.</p>
-          <div class="industry-tags">
-            <span class="tag">Međunarodni targeting</span>
-            <span class="tag">SEO za stomatologe</span>
-            <span class="tag">Google Ads</span>
-            <span class="tag">Social Media</span>
-          </div>
-        </div>
+        <a href="stomatolozi.html" class="card-link">Saznaj više →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TEAM -->
-<section class="team" id="tim">
+<!-- TIM -->
+<section class="section section-alt">
   <div class="section-inner">
     <div class="section-header center">
-      <span class="section-tag">Tim</span>
+      <span class="section-tag-blue section-tag">Tim</span>
       <h2 class="section-title">Upoznajte <em>naš tim</em></h2>
-      <p class="section-sub">Kao boutique agencija nema nas mnogo, ali smo vrlo dobri u onome što radimo. Ne nastojimo imati mnogo klijenata — fokusiramo se na one koje imamo.</p>
+      <div class="gold-line center"></div>
+      <p class="section-sub">Kao boutique agencija nema nas mnogo, ali smo vrlo dobri u onome što radimo. Svaki klijent nam je izuzetno važan.</p>
     </div>
-    <div class="team-grid">
+    <div class="grid-3">
       <div class="team-card fade-in">
-        <div class="team-avatar ta-filip">FS</div>
+        <div class="team-avatar ta-blue">FS</div>
         <div class="team-info">
           <h3>Filip Šilobod</h3>
-          <div class="team-role">Osnivač · SEO Specijalist</div>
-          <p>Filip je osnivač Honest Marketinga sa 5+ godina SEO iskustva. Karijeru je počeo kao SEO pripravnik u irskoj agenciji, a potom je bio SEO manager tima od 4 osobe. Radio je sa svjetskim hotelima, restoranima, e-commerce i recruitment businessima. Studirao na EFZG, smjer turizam.</p>
+          <span class="team-role">Osnivač · SEO Specijalist</span>
+          <p>5+ godina SEO iskustva. Radio u nekoliko irskih agencija, bio SEO manager tima od 4 osobe. Specijaliziran za hotele, e-commerce i mala poduzeća. EFZG, smjer turizam.</p>
         </div>
       </div>
       <div class="team-card fade-in fd1">
-        <div class="team-avatar ta-matea">MŠ</div>
+        <div class="team-avatar ta-violet">MŠ</div>
         <div class="team-info">
           <h3>Matea Šragalj</h3>
-          <div class="team-role">Social Media · Hotel Konzultant</div>
-          <p>Matea ima 10 godina iskustva u hotelijerstvu — od domaćinstva i event managementa do revenue managementa u Starwood & Marriott hotelima te voditeljice prodaje za grupu irskih hotela. Stručnjakinja za revenue management i direktne bookinge. Social media marketing od 2019. FTHM Opatija.</p>
+          <span class="team-role">Social Media · Hotel Konzultant</span>
+          <p>10 godina iskustva u hotelijerstvu — od domaćinstva do voditeljice prodaje za grupu irskih hotela (Starwood, Marriott). Stručnjakinja za revenue management. FTHM Opatija.</p>
         </div>
       </div>
       <div class="team-card fade-in fd2">
-        <div class="team-avatar ta-milun">MK</div>
+        <div class="team-avatar ta-teal">MK</div>
         <div class="team-info">
           <h3>Milun Kukalj</h3>
-          <div class="team-role">IT Konzultant · Web Developer</div>
-          <p>Milun ima preko 20 godina iskustva u IT-u. On je naš IT konzultant i website developer — zadužen za sve tehničke aspekte projekata. Ljubav prema tehnologiji pokazuje od 7. godine. U slobodno se vrijeme bavi crno-bijelom fotografijom.</p>
+          <span class="team-role">IT Konzultant · Web Developer</span>
+          <p>20+ godina iskustva u IT-u. Zadužen za sve tehničke aspekte projekata — od izrade web stranica do IT konzaltinga. Ljubav prema tehnologiji od 7. godine.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CLIENTS -->
-<div class="clients">
-  <div class="clients-inner">
-    <p class="clients-label">Neka od poduzeća s kojima radimo</p>
-    <div class="clients-logos">
-      <span class="client-name">Cloon Keen</span>
-      <span class="client-name">Mayfair Aesthetics London</span>
-      <span class="client-name">Akov Rakija</span>
-      <span class="client-name">Hotel Pegaz Vrnjačka Banja</span>
-      <span class="client-name">Radisson Galway</span>
-      <span class="client-name">Sail Croatia</span>
-      <span class="client-name">Crytek</span>
-    </div>
+<!-- KLIJENTI -->
+<div class="clients-strip">
+  <p class="clients-label">Neka od poduzeća s kojima radimo</p>
+  <div class="clients-logos">
+    <span class="client-nm">Cloon Keen</span>
+    <span class="client-nm">Mayfair Aesthetics London</span>
+    <span class="client-nm">Akov Rakija</span>
+    <span class="client-nm">Hotel Pegaz Vrnjačka Banja</span>
+    <span class="client-nm">Radisson Galway</span>
+    <span class="client-nm">Sail Croatia</span>
+    <span class="client-nm">Crytek</span>
   </div>
 </div>
 
-<!-- REVIEWS -->
-<section class="reviews" id="recenzije">
+<!-- RECENZIJE PREVIEW -->
+<section class="section">
   <div class="section-inner">
     <div class="section-header center">
       <span class="section-tag">Recenzije</span>
       <h2 class="section-title">Što kažu <em>naši klijenti</em></h2>
-      <p class="section-sub">Rezultati govore sami za sebe. Evo što klijenti kažu o suradnji s nama.</p>
+      <div class="gold-line center"></div>
     </div>
-    <div class="reviews-grid">
+    <div class="grid-3">
       <div class="review-card fade-in">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"Da nije bilo Honest Marketing-a imali bi veliki problem. Njihovo vođenje društvenih mreža je definitivno povećalo naš brand awareness. Ljudi pričaju više o nama i vidimo više bookinga. Uspjeli su izvrsno iskomunicirati ono što čini naš hotel jedinstvenim."</p>
+        <p class="review-text">"Da nije bilo Honest Marketing-a imali bi veliki problem. Njihovo vođenje društvenih mreža je definitivno povećalo naš brand awareness. Vidimo više bookinga."</p>
         <div class="reviewer">
           <div class="reviewer-avatar">ŽM</div>
-          <div>
-            <div class="reviewer-name">Žaklina Mikić</div>
-            <div class="reviewer-company">Vlasnica, Hotel Pegaz Holiday Resort</div>
-          </div>
+          <div><div class="reviewer-name">Žaklina Mikić</div><div class="reviewer-company">Hotel Pegaz Holiday Resort</div></div>
         </div>
       </div>
       <div class="review-card fade-in fd1">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"Filip nas je spasio. Morali smo pod hitno obaviti određeni dio SEO-a jer smo mijenjali website. Bilo je dosta tehničkih poteškoća, ali je Filip uspio riješiti slučaj i vrlo profesionalno obaviti posao. Odlučili smo produžiti ugovor. Definitivno preporučam."</p>
+        <p class="review-text">"Filip nas je spasio. Bilo je dosta tehničkih poteškoća, ali je Filip uspio riješiti slučaj i vrlo profesionalno obaviti posao. Odlučili smo produžiti ugovor."</p>
         <div class="reviewer">
           <div class="reviewer-avatar">LN</div>
-          <div>
-            <div class="reviewer-name">Liezel Norval-Kruger</div>
-            <div class="reviewer-company">Vlasnica, Eatsplorer</div>
-          </div>
+          <div><div class="reviewer-name">Liezel Norval-Kruger</div><div class="reviewer-company">Vlasnica, Eatsplorer</div></div>
         </div>
       </div>
       <div class="review-card fade-in fd2">
         <div class="stars">★★★★★</div>
-        <p class="review-text">"Angažirali smo Filipa da radi na našem tehničkom SEO-u na websiteu kako bi nam olakšalo da povećamo broj posjetitelja i prodaje. Mnogo zna o SEO-u i lako je surađivati s njime."</p>
+        <p class="review-text">"Angažirali smo Filipa da radi na našem tehničkom SEO-u. Mnogo zna o SEO-u i lako je surađivati s njime."</p>
         <div class="reviewer">
           <div class="reviewer-avatar">JC</div>
-          <div>
-            <div class="reviewer-name">Jade Cox</div>
-            <div class="reviewer-company">Marketing Manager, Sail Croatia</div>
-          </div>
+          <div><div class="reviewer-name">Jade Cox</div><div class="reviewer-company">Marketing Manager, Sail Croatia</div></div>
         </div>
       </div>
-      <div class="review-card fade-in">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Filip mi je pomagao sa websiteom od hotela i kada smo mu dali novi content on se potrudio da naš hotel rangira visoko na Googlu s tim contentom. Preporučio bi Filip svakome tko traži SEO specijalista."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">DG</div>
-          <div>
-            <div class="reviewer-name">David Glynn</div>
-            <div class="reviewer-company">Marketing Communications, Radisson Galway</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card fade-in fd1">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Odlična komunikacija i odaziv na poruke. Preporučio bi ga svakome tko treba digital marketing!"</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar">DS</div>
-          <div>
-            <div class="reviewer-name">Duško Suša</div>
-            <div class="reviewer-company">Digital Marketing Manager, Crytek</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card fade-in fd2" style="background:linear-gradient(135deg,var(--dark),var(--navy));border-color:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
-        <div style="font-size:2.75rem;margin-bottom:0.875rem">⭐</div>
-        <h3 style="color:white;font-size:1.05rem;font-weight:800;margin-bottom:0.5rem">Budite sljedeći</h3>
-        <p style="color:rgba(255,255,255,0.45);font-size:0.85rem;margin-bottom:1.5rem">Kontaktirajte nas i zajedno ostvarimo vaše ciljeve u digitalnom marketingu.</p>
-        <a href="#kontakt" class="btn-primary" style="font-size:0.875rem;padding:0.7rem 1.5rem">Kontaktirajte nas →</a>
-      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="recenzije.html" class="btn-navy">Sve recenzije →</a>
     </div>
   </div>
 </section>
 
-<!-- PACKAGES -->
-<section class="packages" id="paketi">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-tag">Paketi i cijene</span>
-      <h2 class="section-title">Transparentne <em>cijene</em></h2>
-      <p class="section-sub">Nema skrivenih troškova. Cijena se prilagođava opsegu posla, veličini firme i vašim ciljevima.</p>
-    </div>
-    <div class="packages-highlight">
-      <div class="packages-left">
-        <h3>Prilagođen paket za <em>vaš biznis</em></h3>
-        <p>Svaka firma je drugačija — neke usluge iz digitalnog marketinga će biti uspješnije od ostalih. Kreiramo paket ovisno o prioritetima vaše firme. Cijene ovise o veličini firme, web stranice i potrebnom angažmanu.</p>
-        <div class="price-tag">
-          <span class="price-from">od</span>
-          <span class="price-amount">500€</span>
-          <span class="price-unit">/mjesečno</span>
-        </div>
-        <a href="#kontakt" class="btn-primary">Zatražite ponudu →</a>
-      </div>
-      <div class="packages-right">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">
-            <h4>Kontaktirajte nas</h4>
-            <p>Recite nam vaše ciljeve, poteškoće i prepreke</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">
-            <h4>Kreiramo digitalnu strategiju</h4>
-            <p>Strategija koja je u skladu s vašim ciljevima i budžetom</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">
-            <h4>Probni rok od 3 mjeseca</h4>
-            <p>Radimo 3 mjeseca, pa odlučite jesmo li dovoljno dobri</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Zainteresirani ste za digitalni marketing?</h2>
+  <p>Bukirajte online meeting ili uživo u Zagrebu da vidimo kako vam možemo pomoći.</p>
+  <div class="cta-banner-btns">
+    <a href="kontakt.html" class="btn-gold">Kontaktirajte nas →</a>
+    <a href="paketi.html" class="btn-white">Pogledaj pakete</a>
   </div>
-</section>
+</div>
 
-<!-- CONTACT -->
-<section class="contact" id="kontakt">
-  <div class="contact-inner">
-    <span class="section-tag">Kontakt</span>
-    <h2 class="section-title">Zainteresirani ste?<br><em style="color:var(--orange)">Javite nam se!</em></h2>
-    <p class="section-sub">Bukirajte online meeting ili uživo u Zagrebu da vidimo kako vam možemo pomoći s digitalnim marketingom.</p>
-    <div class="contact-form">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Ime i prezime</label>
-          <input type="text" placeholder="Vaše ime" id="f-name">
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" placeholder="email@firma.hr" id="f-email">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Firma</label>
-          <input type="text" placeholder="Naziv vaše firme" id="f-company">
-        </div>
-        <div class="form-group">
-          <label>Usluga koja vas zanima</label>
-          <select id="f-service">
-            <option value="" disabled selected>Odaberite uslugu</option>
-            <option>SEO</option>
-            <option>Google Oglasi (PPC)</option>
-            <option>Social Media Marketing</option>
-            <option>Hotel Konzulting & Revenue Management</option>
-            <option>Digitalni marketing za klinike</option>
-            <option>Digitalni marketing za stomatologe</option>
-            <option>Sve usluge / Nisam siguran/a</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group full">
-          <label>Poruka</label>
-          <textarea placeholder="Opišite vaš biznis, ciljeve i što biste željeli postići digitalnim marketingom..." id="f-msg"></textarea>
-        </div>
-      </div>
-      <button class="form-submit" id="submitBtn">Pošaljite poruku →</button>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
       <div>
-        <a href="#" class="footer-logo">Honest<span>Marketing</span></a>
-        <p class="footer-desc">Boutique agencija za digitalni marketing iz Zagreba. Specijalizirani za SEO, Google oglase i Social Media Marketing. Iskustvo stečeno radom u Irskoj.</p>
+        <a href="index.html" class="footer-logo">Honest<span>Marketing</span></a>
+        <p class="footer-desc">Boutique agencija za digitalni marketing iz Zagreba. Specijalizirani za SEO, Google oglase i Social Media Marketing.</p>
       </div>
-      <div class="footer-col">
-        <h4>Usluge</h4>
-        <ul>
-          <li><a href="#usluge">SEO</a></li>
-          <li><a href="#usluge">Google Oglasi</a></li>
-          <li><a href="#usluge">Social Media</a></li>
-          <li><a href="#usluge">Email Marketing</a></li>
-          <li><a href="#usluge">Reporting</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Industrije</h4>
-        <ul>
-          <li><a href="#industrije">Turizam & Hoteli</a></li>
-          <li><a href="#industrije">Klinike & Poliklinike</a></li>
-          <li><a href="#industrije">Stomatolozi</a></li>
-          <li><a href="#industrije">E-commerce</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Agencija</h4>
-        <ul>
-          <li><a href="#tim">O nama</a></li>
-          <li><a href="#recenzije">Recenzije</a></li>
-          <li><a href="#paketi">Cijene</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-      </div>
+      <div class="footer-col"><h4>Usluge</h4><ul>
+        <li><a href="seo.html">SEO</a></li>
+        <li><a href="google-oglasi.html">Google Oglasi</a></li>
+        <li><a href="usluge.html">Social Media</a></li>
+        <li><a href="paketi.html">Paketi</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Turizam & Hoteli</h4><ul>
+        <li><a href="turizam.html">Digitalni Marketing</a></li>
+        <li><a href="hotelijerstvo.html">Hotelijerstvo</a></li>
+        <li><a href="hotel-konzulting.html">Hotel Konzulting</a></li>
+        <li><a href="ppc-hoteli.html">PPC za Hotele</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Agencija</h4><ul>
+        <li><a href="o-nama.html">O Nama</a></li>
+        <li><a href="recenzije.html">Recenzije</a></li>
+        <li><a href="klinike.html">Klinike</a></li>
+        <li><a href="stomatolozi.html">Stomatolozi</a></li>
+      </ul></div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2024 <a href="#">Honest Marketing</a> · Zagreb, Hrvatska</p>
+      <p class="footer-copy">© 2024 <a href="index.html">Honest Marketing</a> · Zagreb, Hrvatska</p>
       <p class="footer-copy">Boutique agencija za digitalni marketing</p>
     </div>
   </div>
 </footer>
-
-<script>
-// Fade-in on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
-}, {threshold: 0.1});
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-// Mobile menu
-function toggleMenu() {
-  const nav = document.getElementById('navLinks');
-  const open = nav.dataset.open === '1';
-  if(open) {
-    nav.removeAttribute('style');
-    nav.dataset.open = '0';
-  } else {
-    Object.assign(nav.style, {
-      display:'flex', flexDirection:'column', position:'absolute',
-      top:'68px', left:'0', right:'0', background:'rgba(10,15,30,0.98)',
-      padding:'1.5rem 2rem', gap:'1rem', borderBottom:'1px solid rgba(255,255,255,0.08)'
-    });
-    nav.dataset.open = '1';
-  }
-}
-
-// Smooth scroll + close menu
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if(target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
-    const nav = document.getElementById('navLinks');
-    if(window.innerWidth <= 768) { nav.removeAttribute('style'); nav.dataset.open = '0'; }
-  });
-});
-
-// Form submit
-document.getElementById('submitBtn').addEventListener('click', function() {
-  const name = document.getElementById('f-name').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const msg = document.getElementById('f-msg').value.trim();
-  if(name && email && msg) {
-    this.textContent = '✓ Hvala! Javit ćemo se uskoro.';
-    this.style.background = '#10b981';
-    setTimeout(() => { this.textContent = 'Pošaljite poruku →'; this.style.background = ''; }, 4000);
-  } else {
-    this.textContent = '⚠ Molimo ispunite sva obavezna polja';
-    this.style.background = '#ef4444';
-    setTimeout(() => { this.textContent = 'Pošaljite poruku →'; this.style.background = ''; }, 2500);
-  }
-});
-</script>
+<script src="nav.js"></script>
 </body>
 </html>
